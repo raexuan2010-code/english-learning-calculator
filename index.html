@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文學習時程試算器｜English Learning Calculator</title>
+  <meta name="description" content="輸入目前程度、目標程度、每週上課與自學時數，快速估算英文進步所需時間與學習規劃。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">English Learning Calculator</p>
+      <h1>英文學習時程試算器</h1>
+      <p class="subtitle">輸入你的目前程度、目標程度與每週可投入時間，快速估算大約需要多久能進步。</p>
+      <a href="#calculator" class="button">開始試算</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro">
+      <h2>這個工具適合誰？</h2>
+      <p>
+        適合想準備多益、面試、外商工作、出國旅遊或提升口說的人。
+        這不是保證分數的工具，而是幫你用「程度差距 × 每週投入時間」估算一個比較實際的學習週期。
+      </p>
+    </section>
+
+    <section id="calculator" class="card">
+      <h2>輸入你的學習條件</h2>
+
+      <div class="form-grid">
+        <label>
+          目前程度
+          <select id="currentLevel">
+            <option value="A1">A1 入門</option>
+            <option value="A2">A2 初級</option>
+            <option value="B1" selected>B1 中級</option>
+            <option value="B2">B2 中高級</option>
+            <option value="C1">C1 高級</option>
+          </select>
+        </label>
+
+        <label>
+          目標程度
+          <select id="targetLevel">
+            <option value="A2">A2 初級</option>
+            <option value="B1">B1 中級</option>
+            <option value="B2" selected>B2 中高級</option>
+            <option value="C1">C1 高級</option>
+            <option value="C2">C2 精熟</option>
+          </select>
+        </label>
+
+        <label>
+          每週上課堂數
+          <input id="classesPerWeek" type="number" min="0" max="10" value="2" />
+        </label>
+
+        <label>
+          每堂課分鐘數
+          <input id="minutesPerClass" type="number" min="25" max="120" value="50" />
+        </label>
+
+        <label>
+          每週自學小時
+          <input id="selfStudyHours" type="number" min="0" max="30" value="3" />
+        </label>
+
+        <label>
+          學習強度
+          <select id="intensity">
+            <option value="0.9">輕鬆維持</option>
+            <option value="1" selected>穩定進步</option>
+            <option value="1.15">密集衝刺</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="button full" onclick="calculatePlan()">產生學習規劃</button>
+
+      <div id="result" class="result hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>估算邏輯說明</h2>
+      <p>
+        這個工具把不同英文程度之間的差距轉換成「建議學習小時」。
+        再依照你每週上課與自學時間，換算成大約需要幾週。
+        真實進步速度會受到老師品質、練習頻率、輸出量、單字量與學習穩定度影響。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>常見問題</h2>
+      <details>
+        <summary>一週上幾堂課比較適合？</summary>
+        <p>如果目標是穩定進步，通常一週 2 堂課搭配 2–4 小時自學會比較容易持續。</p>
+      </details>
+      <details>
+        <summary>只靠 AI 練習可以嗎？</summary>
+        <p>AI 很適合補充單字、改句子與模擬對話，但若目標是口說自然度與表達精準度，仍建議有人協助即時修正。</p>
+      </details>
+      <details>
+        <summary>這個結果可以拿來排課嗎？</summary>
+        <p>可以當初步參考。若要更準確，建議搭配程度測驗、老師回饋與實際學習狀態調整。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 English Learning Calculator. Built for demo.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
